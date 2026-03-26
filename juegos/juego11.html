@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baccarat: El Marcador - Casino Educativo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/games.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .baccarat-table {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin: 20px 0;
+            gap: 20px;
+        }
+        .bet-area {
+            flex: 1;
+            padding: 20px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .bet-area:hover { border-color: var(--neon-cyan-glow); background: rgba(0, 229, 255, 0.05); }
+        .bet-area.selected { border-color: var(--neon-pink-bright); background: rgba(208, 85, 202, 0.1); box-shadow: 0 0 20px var(--neon-pink-dark); }
+        
+        .card-slot { font-size: 3rem; margin-top: 10px; color: white; display: flex; justify-content: center; gap: 10px; }
+        
+        .roadmap {
+            width: 100%;
+            height: 120px;
+            background: var(--bg-black-blue);
+            display: grid;
+            grid-template-rows: repeat(6, 1fr);
+            grid-auto-columns: 20px;
+            grid-auto-flow: column;
+            gap: 3px;
+            border-radius: 15px;
+            overflow-x: auto;
+            border: 2px solid var(--neon-blue);
+            padding: 10px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+        }
+        .road-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            box-shadow: 0 0 8px rgba(0,0,0,0.6);
+        }
+        .dot-P { background: rgba(0, 229, 255, 0.1); color: var(--neon-green-glow); border: 1px solid var(--neon-cyan-glow); }
+        .dot-B { background: rgba(255, 60, 60, 0.1); color: var(--neon-green-glow); border: 1px solid var(--neon-red-glow); }
+        .dot-T { background: rgba(0, 255, 102, 0.1); color: var(--neon-green-glow); border: 1px solid var(--neon-green-glow); }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>The Lux</h1>
+    </header>
+
+    <div class="container">
+        <div class="game-container" style="background: var(--bg-black-blue);">
+            <div class="game-header">
+                <a href="../index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Menú</a>
+                <h2 style="color: var(--neon-cyan-glow);">BACCARAT: RACHAS Y MARCADORES</h2>
+                <div style="width: 100px;"></div>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">Tu Saldo</span>
+                    <span class="stat-value" id="balance">100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Ganadas</span>
+                    <span class="stat-value" id="wins">0</span>
+                </div>
+            </div>
+
+            <div class="baccarat-table">
+                <div id="bet-player" class="bet-area">
+                    <h3 style="color: #2196f3;">JUGADOR (Punto)</h3>
+                    <div id="player-score" class="stat-value">0</div>
+                    <div class="card-slot" id="player-cards"></div>
+                </div>
+                <div id="bet-banker" class="bet-area">
+                    <h3 style="color: #f44336;">BANCA</h3>
+                    <div id="banker-score" class="stat-value">0</div>
+                    <div class="card-slot" id="banker-cards"></div>
+                </div>
+            </div>
+
+            <div style="width:100%; color: var(--neon-cyan-glow); margin-bottom: 5px;">Marcador (Big Road):</div>
+            <div id="roadmap" class="roadmap">
+                <!-- Dots here -->
+            </div>
+
+            <div class="controls">
+                <button id="btn-deal" class="btn-casino" style="font-size: 1.2rem;">Repartir (Apuetas 10)</button>
+                <button id="btn-auto-100" class="btn-casino" style="background: #333;">Simular 100 Manos</button>
+            </div>
+
+            <div class="educational-info">
+                <div class="info-card">
+                    <h3><i class="fas fa-book-open"></i> Cómo Jugar y Ganar</h3>
+                    <p>En el Baccarat, el objetivo es apostar a quién tendrá la mano más cercana a <strong>9 puntos</strong>: el <strong>Jugador (Punto)</strong> o la <strong>Banca</strong>. También puedes apostar al <strong>Empate</strong>.</p>
+                    <ul>
+                        <li><strong>Cómo se Gana:</strong> Ganas si apuestas por la mano que resulte con mayor puntuación.</li>
+                        <li><strong>Cómo se Pierde:</strong> Pierdes tu apuesta si la mano contraria gana o si hay un empate y no apostaste a él.</li>
+                        <li><strong>Puntuación:</strong> Los Ases valen 1, del 2 al 9 su valor nominal, y las figuras (J, Q, K) o el 10 valen 0. Si la suma supera 10, solo se cuenta el último dígito (ej: 7+8=15, puntuación = 5).</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-map-signs"></i> Leyenda del Marcador (Big Road)</h3>
+                    <p>El marcador registra el historial de las manos pasadas:</p>
+                    <div style="display: flex; gap: 20px; margin-top: 10px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div class="road-dot dot-P">P</div> <span><strong>Jugador:</strong> Victoria del Punto.</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div class="road-dot dot-B">B</div> <span><strong>Banca:</strong> Victoria de la Casa.</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div class="road-dot dot-T">T</div> <span><strong>Empate:</strong> Ambas manos iguales.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-lightbulb"></i> Tips de Probabilidad</h3>
+                    <p><strong>Tip 1:</strong> Estadísticamente, la Banca gana ligeramente más a menudo (45.8%) que el Jugador (44.6%). Por eso, en los casinos reales se suele cobrar una comisión del 5% al ganar con la Banca.</p>
+                    <p><strong>Tip 2:</strong> No te dejes engañar por el "Big Road". Que hayan salido 5 victorias de la Banca seguidas no aumenta la probabilidad de que la siguiente sea del Jugador. Cada mano es un evento independiente.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-ghost"></i> El Mito</h3>
+                    <p>"Si la Banca ha ganado 5 veces seguidas, es seguro que la próxima gana el Jugador para equilibrar. El marcador no miente."</p>
+                </div>
+                
+                <div class="conclusion">
+                    <strong>Conclusión:</strong> El marcador te da una falsa sensación de control. Ver patrones en el pasado no garantiza resultados en el futuro.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/ui.js"></script>
+    <script src="../js/games/juego11.js"></script>
+</body>
+</html>

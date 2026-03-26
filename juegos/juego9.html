@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack: El Límite - Casino Educativo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/games.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hand {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+            min-height: 140px;
+        }
+        .bj-card {
+            width: 90px;
+            height: 130px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px;
+            color: #333;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: deal 0.5s ease-out;
+        }
+        @keyframes deal {
+            0% { transform: translateY(-200px) rotate(20deg); opacity: 0; }
+            100% { transform: translateY(0) rotate(0); opacity: 1; }
+        }
+        .bj-card.red { color: #f44336; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>The Lux</h1>
+    </header>
+
+    <div class="container">
+        <div class="game-container" style="background: var(--bg-blue-deep); border-color: var(--neon-blue);">
+            <div class="game-header">
+                <a href="../index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Menú</a>
+                <h2 style="color: var(--neon-cyan-glow);">BLACKJACK: 16 VS EL MUNDO</h2>
+                <div style="width: 100px;"></div>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">Tu Mano</span>
+                    <span class="stat-value" id="hand-sum">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Prob. de Pasarse</span>
+                    <span class="stat-value" id="bust-prob" style="color: var(--neon-red-glow);">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Partidas</span>
+                    <span class="stat-value" id="games-count">0</span>
+                </div>
+            </div>
+
+            <div class="visual-area">
+                <div id="player-hand" class="hand">
+                    <!-- Cards here -->
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-hit" class="btn-casino">Pedir Carta</button>
+                <button id="btn-stand" class="btn-casino" style="background: #1e88e5;">Plantarse</button>
+                <button id="btn-next" class="btn-casino" style="background: var(--neon-pink-bright); color: black; display:none;">Siguiente Mano</button>
+            </div>
+
+            <div id="game-status" style="font-size: 2rem; font-weight: bold; margin-bottom: 20px; color: var(--neon-cyan-glow);"></div>
+
+            <div class="educational-info">
+                <div class="info-card">
+                    <h3><i class="fas fa-book-open"></i> Cómo Jugar</h3>
+                    <p>En este simulador de Blackjack, el objetivo es acercarte a <strong>21 puntos</strong> sin pasarte.</p>
+                    <ul>
+                        <li><strong>Acción:</strong> Presiona "Pedir Carta" para sumar una carta a tu mano o "Plantarse" para quedarte con tu puntuación actual.</li>
+                        <li><strong>Cómo se Gana:</strong> Ganas si tu puntuación es más alta que la del Dealer (que juega automáticamente tras de ti) o si el Dealer se pasa de 21.</li>
+                        <li><strong>Cómo se Pierde:</strong> Pierdes inmediatamente si tu suma supera los 21 puntos (te has "pasado").</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-lightbulb"></i> Tips de Probabilidad</h3>
+                    <p><strong>Tip 1:</strong> Fíjate en el indicador de "Prob. de Pasarse". Cuando tienes un 16, tienes más de un 60% de probabilidad de perder al pedir una carta extra. ¡Ten cuidado!</p>
+                    <p><strong>Tip 2:</strong> En el Blackjack real, el Dealer está obligado a pedir carta hasta llegar a 17. Esto significa que si tú te plantas con un 13, todavía tienes una oportunidad de ganar si el Dealer saca cartas altas y se pasa.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-ghost"></i> El Mito</h3>
+                    <p>"Tengo 16, es una mala mano, necesito pedir para acercarme a 21 porque sino el dealer me ganará."</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-microscope"></i> La Realidad</h3>
+                    <p>Con un 16, cualquier carta mayor a 5 (6, 7, 8, 9, 10, J, Q, K) te hará pasarte. Hay 8 tipos de cartas que te matan y solo 5 que te ayudan. Tu probabilidad de "Bust" (pasarte) es de aproximadamente el <strong>61.5%</strong>.</p>
+                </div>
+                <div class="conclusion">
+                    <strong>Conclusión:</strong> El 16 es la mano más difícil del Blackjack. Estadísticamente, a veces es mejor dejar que el Dealer se arriesgue a pasarse que suicidarte pidiendo carta.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/ui.js"></script>
+    <script src="../js/games/juego9.js"></script>
+</body>
+</html>

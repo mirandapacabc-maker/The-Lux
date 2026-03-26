@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loot Boxes - Casino Educativo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/games.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .box {
+            font-size: 8rem;
+            color: var(--gold);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .box:hover { transform: scale(1.1); }
+        .box.opening { animation: shake 0.5s infinite; }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+        }
+        .rarity-common { color: #9e9e9e; }
+        .rarity-rare { color: #2196f3; text-shadow: 0 0 10px #2196f3; }
+        .rarity-epic { color: #9c27b0; text-shadow: 0 0 10px #9c27b0; }
+        .rarity-legendary { color: #ff9800; text-shadow: 0 0 15px #ff9800; animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>The Lux</h1>
+    </header>
+
+    <div class="container">
+        <div class="game-container">
+            <div class="game-header">
+                <a href="../index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Volver al Menú</a>
+                <h2 style="color: var(--gold); margin: 0;">SISTEMA GACHA</h2>
+                <div style="width: 100px;"></div>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">Dinero Gastado</span>
+                    <span class="stat-value" id="spent">$0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Cofres Abiertos</span>
+                    <span class="stat-value" id="opened">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Legendarios</span>
+                    <span class="stat-value" id="legendary-count">0</span>
+                </div>
+            </div>
+
+            <div class="visual-area">
+                <div id="box-visual" class="box"><i class="fas fa-box"></i></div>
+                <div id="item-result" style="display:none; text-align:center;">
+                    <div id="item-icon" style="font-size: 5rem;"></div>
+                    <div id="item-name" style="font-size: 2rem; font-weight: bold; margin-top: 10px;"></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-open" class="btn-casino">Abrir Cofre ($10)</button>
+                <button id="btn-open-10" class="btn-casino" style="background: #1e88e5; color: white;">Abrir 10 Cofres ($100)</button>
+                <button id="btn-reset" class="btn-casino" style="background: #e53935; color: white;">Reiniciar</button>
+            </div>
+
+            <div id="gacha-log" style="width: 100%; max-height: 150px; overflow-y: auto; color: white; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 5px; margin-bottom: 2rem; font-family: monospace;">
+                Haz clic en "Abrir" para probar tu suerte...
+            </div>
+
+            <div class="educational-info">
+                <div class="info-card">
+                    <h3><i class="fas fa-book-open"></i> Cómo Jugar</h3>
+                    <p>En este simulador de Gacha, puedes gastar dinero virtual para abrir cofres con diferentes rarezas.</p>
+                    <ul>
+                        <li><strong>Acción:</strong> Presiona "Abrir Cofre" ($10) o "Abrir 10 Cofres" ($100) para ver qué objeto obtienes.</li>
+                        <li><strong>Cómo se Gana:</strong> El gran premio es el objeto <strong>Legendario (1% de probabilidad)</strong>. Ganas cuando logras conseguir uno antes de arruinarte virtualmente.</li>
+                        <li><strong>Cómo se Pierde:</strong> Pierdes cuando gastas cientos de dólares y solo obtienes objetos "Comunes" o "Raros".</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-lightbulb"></i> Tips de Probabilidad</h3>
+                    <p><strong>Tip 1:</strong> Fíjate en el "Dinero Gastado". Verás lo rápido que sube la cuenta mientras esperas ese Legendario que parece no llegar nunca. Ese es el <strong>Costo de Oportunidad</strong>.</p>
+                    <p><strong>Tip 2:</strong> Prueba a abrir 10 cofres seguidos varias veces. A veces te saldrán dos "Épicos" juntos, y otras veces solo "Comunes". El azar no es uniforme, es caótico por naturaleza.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-ghost"></i> El Mito</h3>
+                    <p>"He abierto 99 cofres y no ha salido el legendario, así que el siguiente tiene que serlo sí o sí."</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-microscope"></i> La Realidad</h3>
+                    <p>Si la probabilidad es del 1%, cada cofre tiene un 1%. No importa cuántos hayas abierto antes. La probabilidad de NO sacar un legendario en 100 intentos es de (0.99)^100 ≈ <strong>36.6%</strong>. ¡Muchísima gente se queda sin nada tras 100 intentos!</p>
+                </div>
+                <div class="conclusion">
+                    <strong>Conclusión:</strong> Las loot boxes están diseñadas para explotar nuestra mala percepción del azar. El "valor" que recibes suele ser muy inferior al dinero gastado.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/ui.js"></script>
+    <script src="../js/games/juego6.js"></script>
+</body>
+</html>

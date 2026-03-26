@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Contagio - Casino Educativo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/games.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>The Lux</h1>
+    </header>
+
+    <div class="container">
+        <div class="game-container">
+            <div class="game-header">
+                <a href="../index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Volver al Menú</a>
+                <h2 style="color: var(--gold); margin: 0;">SIMULADOR DE CONTAGIO</h2>
+                <div style="width: 100px;"></div>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">Sanos</span>
+                    <span class="stat-value" id="healthy-count" style="color: #4caf50;">100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Infectados</span>
+                    <span class="stat-value" id="infected-count" style="color: #f44336;">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Día</span>
+                    <span class="stat-value" id="day-count">0</span>
+                </div>
+            </div>
+
+            <div class="visual-area">
+                <canvas id="simulation-canvas" width="600" height="300"></canvas>
+            </div>
+
+            <div class="controls">
+                <label style="color: white;">Prob. Contagio: <span id="prob-val">10%</span></label>
+                <input type="range" id="prob-range" min="1" max="100" value="10">
+                <button id="start-sim" class="btn-casino">Iniciar Simulación</button>
+                <button id="reset-sim" class="btn-casino" style="background: #e53935; color: white;">Reiniciar</button>
+            </div>
+
+            <div class="educational-info">
+                <div class="info-card">
+                    <h3><i class="fas fa-book-open"></i> Cómo Jugar</h3>
+                    <p>En esta simulación, observarás cómo una pequeña probabilidad de contagio puede infectar a toda una población de puntos verdes (sanos).</p>
+                    <ul>
+                        <li><strong>Acción:</strong> Ajusta la barra de "Prob. Contagio" y presiona "Iniciar Simulación".</li>
+                        <li><strong>Cómo se Gana/Pierde:</strong> No es un juego de competencia, sino de observación. Pierdes la noción de seguridad cuando ves que incluso con un 1% de probabilidad, el virus puede propagarse por completo si hay suficiente tiempo y contacto.</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-lightbulb"></i> Tips de Probabilidad</h3>
+                    <p><strong>Tip 1:</strong> Prueba con una probabilidad muy baja (2% o 3%). Verás que al principio parece que no pasa nada, pero en cuanto hay un par de infectados más, la velocidad se dispara. Eso es el <strong>Crecimiento Exponencial</strong>.</p>
+                    <p><strong>Tip 2:</strong> Reinicia y prueba con un 50%. Verás que la población se infecta casi instantáneamente. En el azar, la acumulación de eventos pequeños crea resultados masivos.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-ghost"></i> El Mito</h3>
+                    <p>"Si la probabilidad de contagio es solo del 5%, no es peligroso, casi nunca pasará nada."</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-microscope"></i> La Realidad</h3>
+                    <p>En sistemas con muchos contactos, una probabilidad baja se repite tantas veces que el resultado "improbable" se vuelve casi seguro (crecimiento exponencial).</p>
+                </div>
+                <div class="conclusion">
+                    <strong>Conclusión:</strong> El azar en sistemas masivos no se comporta de forma intuitiva. Lo que parece improbable individualmente es inevitable colectivamente.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/ui.js"></script>
+    <script src="../js/games/juego4.js"></script>
+</body>
+</html>

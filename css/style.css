@@ -1,0 +1,200 @@
+:root {
+    /* Rosas / Magentas (neón casino) */
+    --neon-pink-dark: #8C135E;
+    --neon-pink-bright: #D055CA;
+    --neon-pink-glow: #FF4FD8;
+    --neon-pink-accent: #FF2EA6;
+
+    /* Azules / Cian (poker club) */
+    --neon-blue: #3993CD;
+    --neon-blue-dark: #222F60;
+    --neon-cyan-glow: #00E5FF;
+    --bg-blue-deep: #0A1B3A;
+
+    /* Verdes (royal / poker) */
+    --neon-green: #95AE0C;
+    --neon-green-dark: #4C4F1C;
+    --neon-green-glow: #00FF66;
+    --bg-green-deep: #071401;
+
+    /* Amarillos / Dorados */
+    --gold-light: #E5DED6;
+    --neon-yellow: #FFD700;
+    --gold-glow: #FFB347;
+
+    /* Naranjas / Rojos */
+    --neon-orange: #E05B37;
+    --neon-red-glow: #FF3C3C;
+    --neon-red-dark: #8B0000;
+
+    /* Fondos oscuros */
+    --bg-black-red: #1D0309;
+    --bg-black-blue: #050A1B;
+    --bg-black-pure: #000000;
+
+    /* Blancos / Luces */
+    --white-pure: #FFFFFF;
+    --white-glow: #EDEDED;
+    --gray-neon: #828082;
+
+    /* Semantic mappings */
+    --bg-color: var(--bg-black-blue);
+    --text-color: var(--white-glow);
+    --card-bg: rgba(5, 10, 27, 0.8);
+    --accent-color: var(--neon-pink-bright);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-black-pure);
+    background-image: 
+        radial-gradient(circle at 20% 30%, var(--bg-black-red) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, var(--bg-blue-deep) 0%, transparent 40%);
+    background-attachment: fixed;
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+header {
+    background: linear-gradient(to bottom, #000, var(--bg-black-blue));
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border-bottom: 3px solid var(--neon-pink-accent);
+    box-shadow: 0 0 20px var(--neon-pink-dark);
+    position: relative;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    color: var(--white-pure);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 
+        0 0 5px var(--white-pure),
+        0 0 10px var(--neon-pink-bright),
+        0 0 20px var(--neon-pink-glow);
+    font-weight: 900;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--neon-cyan-glow);
+    margin-top: 10px;
+    text-shadow: 0 0 10px var(--neon-blue);
+    font-weight: 300;
+    letter-spacing: 1.5px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 1.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.lobby {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.game-card {
+    background-color: var(--card-bg);
+    border: 2px solid var(--neon-blue-dark);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(0, 229, 255, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: 0.6s;
+}
+
+.game-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--neon-cyan-glow);
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.4);
+}
+
+.game-card:hover::before {
+    transform: translateX(100%);
+}
+
+.game-card i {
+    font-size: 2.5rem;
+    color: var(--neon-yellow);
+    margin-bottom: 1rem;
+    display: block;
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.game-card h2 {
+    margin: 10px 0;
+    font-size: 1.3rem;
+    color: var(--white-pure);
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.game-card p {
+    font-size: 0.9rem;
+    color: var(--white-glow);
+    line-height: 1.4;
+}
+
+/* Casino Button Style */
+.btn-casino {
+    display: inline-block;
+    padding: 8px 20px;
+    background: transparent;
+    color: var(--white-pure);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    margin-top: 15px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 2px solid var(--neon-pink-bright);
+    box-shadow: inset 0 0 10px var(--neon-pink-dark), 0 0 10px var(--neon-pink-dark);
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+
+.btn-casino:hover {
+    background: var(--neon-pink-bright);
+    color: var(--bg-black-pure);
+    box-shadow: 0 0 25px var(--neon-pink-glow);
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--gray-neon);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--neon-blue-dark);
+    background: var(--bg-black-pure);
+}
+
+/* Animations */
+@keyframes neon-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.pulsing {
+    animation: neon-pulse 1.5s infinite;
+}
